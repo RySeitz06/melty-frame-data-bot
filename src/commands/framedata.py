@@ -63,6 +63,9 @@ class FrameData:
 
         if len(matched_moves) == 0:
             print(f"Failed to match move '{self.move_input}' with move list from DB")
+            # Most maids moves are stored as H.../K... (the maid on point); shared moves like 22D aren't.
+            if char_path == constants.MAIDS_CHAR_PATH and not self.move_input.upper().startswith(("H", "K")):
+                raise UserInputException(constants.MAIDS_PREFIX_MESSAGE)
             raise Exception(f"Failed to get frame data for {self._get_full_char_name()} {self.move_input}")
 
         return matched_moves

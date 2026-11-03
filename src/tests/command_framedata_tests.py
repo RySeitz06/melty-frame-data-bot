@@ -458,5 +458,54 @@ class TestFrameData(unittest.TestCase):
 
 
 
+    @staticmethod
+    def _maids_table():
+        dynamodb = boto3.resource('dynamodb', region_name='us-east-2')
+        table = dynamodb.create_table(
+            TableName=constants.DYNAMODB_TABLE_NAME,
+            KeySchema=[
+                {'AttributeName': constants.DYNAMODB_PARTITION_KEY, 'KeyType': 'HASH'},
+                {'AttributeName': constants.DYNAMODB_SORT_KEY, 'KeyType': 'RANGE'},
+            ],
+            AttributeDefinitions=[
+                {'AttributeName': constants.DYNAMODB_PARTITION_KEY, 'AttributeType': 'S'},
+                {'AttributeName': constants.DYNAMODB_SORT_KEY, 'AttributeType': 'S'},
+            ],
+            ProvisionedThroughput={'ReadCapacityUnits': 5, 'WriteCapacityUnits': 5}
+        )
+        move = lambda move_input: {
+            "input": move_input, "first_active": "5", "active": "3", "recovery": "8", "frame_adv": "1",
+            "proration": "75%", "invuln": "-", "image": "https://img.test/x.png", "alts": []
+        }
+        table.put_item(Item={
+            constants.DYNAMODB_PARTITION_KEY: "Hisui_%26_Kohaku",
+            constants.DYNAMODB_SORT_KEY: "Crescent_Moon",
+            "moves": [move("H5A"), move("K5A"), move("22D")]
+        })
+        return dynamodb
+
+    def _maids(self, dynamodb, move_input):
+        data = {"options": [{"value": "C"}, {"value": "maids"}, {"value": move_input}]}
+        return FrameData(data=data, dynamodb=dynamodb)
+
+    @mock_aws
+    def test_get_frame_data_given_maids_move_without_lead_prefix_raises_prefix_message(self):
+        dynamodb = self._maids_table()
+        with self.assertRaises(UserInputException) as raised:
+            self._maids(dynamodb, "5A").get_frame_data()
+        self.assertEqual(raised.exception.message, constants.MAIDS_PREFIX_MESSAGE)
+
+    @mock_aws
+    def test_get_frame_data_given_maids_move_with_lead_prefix_returns_move(self):
+        dynamodb = self._maids_table()
+        embeds = self._maids(dynamodb, "K5A").get_frame_data()
+        self.assertEqual([embed.title for embed in embeds], ["C-Maids K5A"])
+
+    @mock_aws
+    def test_get_frame_data_given_shared_maids_move_without_prefix_returns_move(self):
+        dynamodb = self._maids_table()
+        embeds = self._maids(dynamodb, "22D").get_frame_data()
+        self.assertEqual([embed.title for embed in embeds], ["C-Maids 22D"])
+
 if __name__ == '__main__':
     unittest.main()
