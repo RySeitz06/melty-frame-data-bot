@@ -27,17 +27,18 @@ CHAR_MAPPINGS = {
     "koha": "Kohaku",
     "kouma": "Kouma_Kishima",
     "len": "Len",
-    # maids commented for now because they havent been added to db yet.
-    # "maids": "Hisui_%26_Kohaku", # Preserving % codes in routes to avoid errors.
+    "maids": "Hisui_%26_Kohaku", # Preserving % codes in routes to avoid errors.
     "mech": "Mech-Hisui",
     "mech hisui": "Mech-Hisui",
     "m hisui": "Mech-Hisui",
     "miyako": "Miyako_Arima",
     "miya": "Miyako_Arima",
     "nac": "Neco-Arc_Chaos",
+    "neco arc chaos": "Neco-Arc_Chaos",
     "nanaya": "Shiki_Nanaya",
     "nana": "Shiki_Nanaya",
     "neco": "Neco-Arc",
+    "neco arc": "Neco-Arc",
     "neco-mech": "Neco_%26_Mech", # Support original and common spellings.
     "neco mech": "Neco_%26_Mech",
     "necomech": "Neco_%26_Mech",
@@ -56,7 +57,6 @@ CHAR_MAPPINGS = {
     "p-ciel": "Powered_Ciel",
     "powered ciel": "Powered_Ciel",
     "powerd ciel": "Powered_Ciel",
-    "pee seal": "Powered_Ciel",
     "red arcueid": "Red_Arcueid",
     "red arc": "Red_Arcueid",
     "warc": "Red_Arcueid",
