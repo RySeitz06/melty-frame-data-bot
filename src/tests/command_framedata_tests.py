@@ -106,6 +106,7 @@ class TestFrameData(unittest.TestCase):
         recovery = "6"
         frame_adv = "-2 (TK)"
         proration = "100%"
+        guard = "LHA"
         invuln = "Full 1-13"
         image = "https://wiki.gbl.gg/images/thumb/3/32/Clenj236c.png/175px-Clenj236c.png"
         test_data = {
@@ -121,6 +122,7 @@ class TestFrameData(unittest.TestCase):
                     "recovery": recovery,
                     "frame_adv": frame_adv,
                     "proration": proration,
+                    "guard": guard,
                     "invuln": invuln,
                     "image": image,
                     "alts": []
@@ -151,8 +153,8 @@ class TestFrameData(unittest.TestCase):
         self.assertIsNotNone(embed.image)
         self.assertEqual(embed.image.url, image)
 
-        # Should have Startup, Active, Recovery, Frame Adv, Proration.
-        self.assertEqual(len(embed.fields), 6)
+        # Should have Startup, Active, Recovery, Frame Adv, Proration, Guard, Invuln.
+        self.assertEqual(len(embed.fields), 7)
         # Fields should be ordered.
         self.assertEqual(embed.fields[0].name, "First Active") # Named to match wiki.
         self.assertEqual(embed.fields[0].value, first_active)
@@ -164,8 +166,10 @@ class TestFrameData(unittest.TestCase):
         self.assertEqual(embed.fields[3].value, frame_adv)
         self.assertEqual(embed.fields[4].name, "Proration")
         self.assertEqual(embed.fields[4].value, proration)
-        self.assertEqual(embed.fields[5].name, "Invuln")
-        self.assertEqual(embed.fields[5].value, invuln)
+        self.assertEqual(embed.fields[5].name, "Guard")
+        self.assertEqual(embed.fields[5].value, guard)
+        self.assertEqual(embed.fields[6].name, "Invuln")
+        self.assertEqual(embed.fields[6].value, invuln)
         self.assertTrue(all(field.inline for field in embed.fields))
 
     @mock_aws
@@ -253,7 +257,7 @@ class TestFrameData(unittest.TestCase):
         self.assertEqual(embed.image.url, image)
 
         # Should have Startup, Active, Recovery, Frame Adv, Proration.
-        self.assertEqual(len(embed.fields), 6)
+        self.assertEqual(len(embed.fields), 7)
         # Fields should be ordered.
         self.assertEqual(embed.fields[0].name, "First Active") # Named to match wiki.
         self.assertEqual(embed.fields[0].value, first_active)
@@ -265,8 +269,10 @@ class TestFrameData(unittest.TestCase):
         self.assertEqual(embed.fields[3].value, frame_adv)
         self.assertEqual(embed.fields[4].name, "Proration")
         self.assertEqual(embed.fields[4].value, proration)
-        self.assertEqual(embed.fields[5].name, "Invuln")
-        self.assertEqual(embed.fields[5].value, invuln)
+        self.assertEqual(embed.fields[5].name, "Guard")
+        self.assertEqual(embed.fields[5].value, "-")  # no guard stored for this move
+        self.assertEqual(embed.fields[6].name, "Invuln")
+        self.assertEqual(embed.fields[6].value, invuln)
         self.assertTrue(all(field.inline for field in embed.fields))
 
     @mock_aws
@@ -353,7 +359,7 @@ class TestFrameData(unittest.TestCase):
         self.assertEqual(embed.image.url, image)
 
         # Should have Startup, Active, Recovery, Frame Adv, Proration.
-        self.assertEqual(len(embed.fields), 6)
+        self.assertEqual(len(embed.fields), 7)
         # Fields should be ordered.
         self.assertEqual(embed.fields[0].name, "First Active") # Named to match wiki.
         self.assertEqual(embed.fields[0].value, first_active)
@@ -365,8 +371,10 @@ class TestFrameData(unittest.TestCase):
         self.assertEqual(embed.fields[3].value, frame_adv)
         self.assertEqual(embed.fields[4].name, "Proration")
         self.assertEqual(embed.fields[4].value, proration)
-        self.assertEqual(embed.fields[5].name, "Invuln")
-        self.assertEqual(embed.fields[5].value, invuln)
+        self.assertEqual(embed.fields[5].name, "Guard")
+        self.assertEqual(embed.fields[5].value, "-")  # no guard stored for this move
+        self.assertEqual(embed.fields[6].name, "Invuln")
+        self.assertEqual(embed.fields[6].value, invuln)
         self.assertTrue(all(field.inline for field in embed.fields))
 
     @mock_aws

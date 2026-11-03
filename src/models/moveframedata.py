@@ -7,11 +7,12 @@ class MoveFrameData:
     recovery: str
     frame_adv: str
     proration: str
+    guard: str
     invuln: str
     image: str
     alts: List[str]
 
-    # All properties required.
+    # All properties required except guard, which older items may not have.
     def __init__(
         self,
         input: str,
@@ -22,7 +23,8 @@ class MoveFrameData:
         proration: str,
         invuln: str,
         image: str,
-        alts: List[str]
+        alts: List[str],
+        guard: str = ""
     ):
         self.input = input
         self.first_active = first_active
@@ -30,6 +32,7 @@ class MoveFrameData:
         self.recovery = recovery
         self.frame_adv = frame_adv
         self.proration = proration
+        self.guard = guard
         self.invuln = invuln
         self.image = image
         self.alts = alts
@@ -42,6 +45,7 @@ class MoveFrameData:
             "recovery": self.recovery,
             "frame_adv": self.frame_adv,
             "proration": self.proration,
+            "guard": self.guard,
             "invuln": self.invuln,
             "image": self.image,
             "alts": self.alts
@@ -62,6 +66,7 @@ class MoveFrameData:
             frame_adv = item["frame_adv"],
             proration = item["proration"],
             invuln = item["invuln"],
+            guard = item.get("guard", ""),
             image = item["image"],
             alts = item["alts"]
         )

@@ -86,6 +86,8 @@ class FrameData:
             framedata_embed.add_field(name="Recovery", value=move_framedata.recovery)
             framedata_embed.add_field(name="Frame Adv", value=move_framedata.frame_adv)
             framedata_embed.add_field(name="Proration", value=move_framedata.proration)
+            # Discord rejects empty field values, so a move without guard data shows "-".
+            framedata_embed.add_field(name="Guard", value=move_framedata.guard or "-")
             framedata_embed.add_field(name="Invuln", value=move_framedata.invuln)
             embeds.append(framedata_embed)
 
