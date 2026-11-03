@@ -28,3 +28,7 @@
 - name: characterlist
   description: Gets list of character names allowed as input to framedata.
   options: []
+
+- name: report
+  description: Who to contact about wrong or missing frame data.
+  options: []

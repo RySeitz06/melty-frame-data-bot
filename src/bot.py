@@ -15,6 +15,9 @@ def process_bot_command(data: dict, command_name: str, dynamodb = None) -> dict:
             message_content = "Select moon and input char name and move input (e.g. 236C, 236A~236B, ~214X Ender)."
             message_content += "\nIf the first command fails, press up and try again. Sometimes first try fails."
             message_content += "\nContact @enpicie on discord about any issues."
+        elif command_name == "report":
+            logger.log_command_match(command_name)
+            message_content = constants.REPORT_MESSAGE
         elif command_name == "characterlist":
             logger.log_command_match(command_name)
             message_content = CharacterList.get_allowed_names()

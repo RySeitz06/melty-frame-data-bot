@@ -38,6 +38,14 @@ class TestBotProcess(unittest.TestCase):
         response = bot.process_bot_command({}, "howtoframedata")
         self.assertGreater(len(response["data"]["content"]), 0)
 
+    def test_process_bot_command_given_report_command_returns_contact_message(self):
+        # Passing empty data as it should not be needed
+        response = bot.process_bot_command({}, "report")
+        self.assertEqual(
+            response["data"]["content"],
+            "Please contact @1337plummy on Discord about fixing anything wrong with the data the bot displays",
+        )
+
     @mock_aws
     def test_process_bot_command_given_framedata_command_with_options_returns_framedata_response(self):
         # Mock simulating real env.
