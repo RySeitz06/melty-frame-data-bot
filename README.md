@@ -46,3 +46,6 @@ As Noah/enpicie created the bot, ask them for the token if needed.
 ## Assets
 
 Images used in the bot's presentation will be committed to keep everything together. Namely [icon.png](./icon.png) is used as the bot's profile picture.
+
+## Commit
+hi
